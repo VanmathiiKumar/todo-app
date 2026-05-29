@@ -1,0 +1,122 @@
+<div class="min-h-screen bg-gradient-to-br from-black via-gray-900 to-purple-950 flex justify-center items-center p-5 overflow-hidden">
+
+  <!-- Glow Effects -->
+
+  <div class="absolute w-72 h-72 bg-purple-500/30 blur-3xl rounded-full top-10 left-10"></div>
+  <div class="absolute w-72 h-72 bg-pink-500/20 blur-3xl rounded-full bottom-10 right-10"></div>
+
+  <!-- Main Card -->
+
+  <div class="relative w-full max-w-lg bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[30px] shadow-2xl p-8">
+
+    <!-- Heading -->
+
+    <div class="text-center mb-8">
+
+      <h1 class="text-5xl font-extrabold text-white tracking-wide">
+        Todo App ✨
+      </h1>
+
+      <p class="text-gray-300 mt-2">
+        Organize your daily tasks beautifully
+      </p>
+
+    </div>
+
+    <!-- Input Area -->
+
+    <div class="flex gap-3 mb-8">
+
+      <input
+        [(ngModel)]="todoText"
+        (keyup.enter)="addTodo()"
+        type="text"
+        placeholder="What's your next task?"
+        class="flex-1 bg-white/10 border border-white/20 text-white placeholder-gray-400 px-5 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+      />
+
+      <button
+        (click)="addTodo()"
+        class="bg-gradient-to-r from-purple-500 to-pink-500 hover:scale-105 transition-all px-6 rounded-2xl text-white font-bold shadow-lg"
+      >
+        +
+      </button>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+      *ngIf="todos.length === 0"
+      class="text-center text-gray-400 mt-10"
+    >
+
+      <div class="text-6xl mb-3">
+        📝
+      </div>
+
+      <p>No tasks added yet</p>
+
+    </div>
+
+    <!-- Todo List -->
+
+    <div class="space-y-4">
+
+      <div
+        *ngFor="let todo of todos; let i = index"
+        class="group bg-white/10 border border-white/10 hover:bg-white/20 transition-all p-5 rounded-2xl flex justify-between items-center"
+      >
+
+        <!-- Task -->
+
+        <div
+          class="flex items-center gap-4"
+        >
+
+          <button
+            (click)="toggleTodo(i)"
+            class="w-6 h-6 rounded-full border-2 border-green-400 flex justify-center items-center"
+          >
+
+            <div
+              *ngIf="todo.completed"
+              class="w-3 h-3 bg-green-400 rounded-full"
+            ></div>
+
+          </button>
+
+          <p
+            [class.line-through]="todo.completed"
+            [class.text-gray-500]="todo.completed"
+            class="text-white text-lg transition-all"
+          >
+            {{todo.text}}
+          </p>
+
+        </div>
+
+        <!-- Delete -->
+
+        <button
+          (click)="deleteTodo(i)"
+          class="opacity-0 group-hover:opacity-100 bg-red-500 hover:bg-red-600 transition-all px-4 py-2 rounded-xl text-white"
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="mt-8 text-center text-gray-400 text-sm">
+
+      {{todos.length}} Tasks Remaining 🚀
+
+    </div>
+
+  </div>
+
+</div>
